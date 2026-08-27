@@ -1,0 +1,17 @@
+Options All -Indexes
+Options -MultiViews
+
+# --- Seguridad: nunca servir archivos sensibles por la web ---
+<FilesMatch "(^\.|\.(env|ini|sql|log|md|config\.php)$)">
+   Require all denied
+</FilesMatch>
+<Files ".env">
+   Require all denied
+</Files>
+
+DirectoryIndex index.html index.php
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [QSA,L]
