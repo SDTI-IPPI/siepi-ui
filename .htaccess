@@ -1,3 +1,4 @@
+# --- https://sdti-ippi.github.io/siepi-ui/ ---
 Options All -Indexes
 Options -MultiViews
 
@@ -14,4 +15,5 @@ DirectoryIndex index.html index.php
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ index.html [QSA,L]
+# --- RewriteRule ^ index.html [QSA,L] ---
+RewriteRule . /siepi-ui/index.html [L]
